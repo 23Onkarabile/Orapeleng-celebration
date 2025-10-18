@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congrats, My Champion!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom slow pulse for the image */
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .6; }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center h-screen bg-gradient-to-br from-yellow-400 via-pink-600 to-purple-800 text-white text-center overflow-hidden">
+
+  <img src="her/IMG-20250524-WA0001.jpg"
+       alt="Orapeleng's Photo"
+       class="w-40 h-40 rounded-full border-8 border-white/70 shadow-2xl mb-6 
+              ring-4 ring-yellow-300 ring-offset-4 ring-offset-purple-600 
+              transition duration-500 ease-in-out hover:scale-110 animate-pulse-slow" />
+
+  <div>
+    <h1 class="text-5xl font-bold animate-pulse mb-3">
+      🏆 Congratulations, <span class="text-yellow-300">My love</span>!
+    </h1>
+
+    <p class="text-xl mb-4">
+      You are the <span class="font-semibold">WorldSkills 2025 Champion</span>! 🎉
+    </p>
+
+    <p class="max-w-md mx-auto text-lg italic text-white/90 mb-8">
+      “You didn’t just win the competition — you won my heart all over again. ❤️
+    </p>
+
+    <button id="celebrate" class="px-8 py-3 bg-yellow-400 text-purple-900 rounded-full font-extrabold shadow-xl hover:shadow-yellow-300/70 hover:scale-110 
+                                   transition duration-300 ease-in-out transform animate-pulse">
+      Celebrate!
+    </button>
+  </div>
+
+  <script>
+    const btn = document.getElementById('celebrate');
+
+    btn.addEventListener('click', () => {
+      // Clear existing confetti (optional, for rapid clicks)
+      document.querySelectorAll('.confetti-piece').forEach(p => p.remove());
+
+      for (let i = 0; i < 120; i++) {
+        const piece = document.createElement('div');
+        // Add a class for potential clearing
+        piece.classList.add('confetti-piece'); 
+        const type = Math.random();
+
+        // 40% gold confetti, 40% hearts, 20% white sparkles
+        if (type < 0.4) {
+          // Gold confetti
+          piece.className += ' absolute';
+          piece.style.width = Math.random() * 8 + 4 + 'px';
+          piece.style.height = Math.random() * 20 + 8 + 'px';
+          piece.style.background = `linear-gradient(45deg, #FFD700, #FFA500)`;
+          piece.style.borderRadius = '2px';
+        } else if (type < 0.8) {
+          // Heart
+          piece.textContent = '❤️';
+          piece.style.fontSize = Math.random() * 16 + 12 + 'px';
+        } else {
+          // White sparkle
+          piece.className += ' w-2 h-2 rounded-full absolute bg-white';
+        }
+
+        piece.style.position = 'absolute';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-20px';
+        piece.style.opacity = Math.random() * 0.9 + 0.3;
+
+        document.body.appendChild(piece);
+
+        const horizontalDrift = Math.random() * 100 - 50;
+
+        const fall = piece.animate([
+          { transform: `translateY(0) rotate(0deg)` },
+          { transform: `translate(${horizontalDrift}px, 100vh) rotate(${Math.random() * 1080}deg)` }
+        ], {
+          duration: 4000 + Math.random() * 2000,
+          easing: 'ease-in',
+        });
+
+        fall.onfinish = () => piece.remove();
+      }
+    });
+  </script>
+</body>
+</html>
